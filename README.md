@@ -14,7 +14,7 @@
 
 ### 総合早見表
 
-○＝速い、△＝中間、×＝遅い（JVM・Native共通の傾向、詳細な数値は後述）
+○＝速い、△＝中間、×＝遅い（JVM・JS・Native共通の傾向、詳細な数値は後述）
 
 |項目|List\<Float>|Array\<Float>|FloatArray|
 |:--|:-:|:-:|:-:|
@@ -24,7 +24,7 @@
 |4. 動的な追加|○|×|△|
 |5. 行列積|×|△|○|
 
-※ 配列コピーはJVMではList/Array/FloatArrayがほぼ同水準（僅差でArray/Listが優勢）だが、Nativeでは差が大きく開きFloatArrayが最速・Listが最遅になる。詳細は下表参照。
+※ 配列コピーはJVMではList/Array/FloatArrayがほぼ同水準（僅差でArrayが優勢）だが、JS・Nativeでは差が大きく開きFloatArrayが最速になる（最遅はJSではList・Arrayがほぼ同水準、NativeではListが最遅）。詳細は下表参照。
 
 計測には[kotlinx-benchmark](https://github.com/Kotlin/kotlinx-benchmark)（JVM側は内部でJMHを利用）を使用。
 
@@ -38,7 +38,7 @@
 
 ## 計測結果
 
-- `AMD Ryzen 5 5500` / Windows
+- GitHub Actions（`ubuntu-latest`）上で実行（[実行ログ](https://github.com/Wansuko-cmd/compare-list-array/actions/runs/35565168811)）
 - 要素ごとの掛け算・配列コピー：サイズ100,000
 - 転置：`MAT_M=128, MAT_N=128`（M行N列 → N行M列。定数を変えれば長方形でも計測可能）
 - 行列積：`MAT_M=128, MAT_K=128, MAT_N=128`（M行K列 × K行N列 → M行N列。定数を変えれば非正方行列でも計測可能）
@@ -49,42 +49,42 @@
 
 ### 1. 要素ごとの掛け算
 
-|型|JVM|Native (mingwX64)|
-|:--|--:|--:|
-|List\<Float>|1,979 ops/s|144 ops/s|
-|Array\<Float>|3,029 ops/s|568 ops/s|
-|FloatArray|22,793 ops/s|5,025 ops/s|
+|型|JVM|JS (Node.js)|Native (linuxX64)|
+|:--|--:|--:|--:|
+|List\<Float>|2,002 ops/s|514 ops/s|265 ops/s|
+|Array\<Float>|3,440 ops/s|1,132 ops/s|544 ops/s|
+|FloatArray|36,112 ops/s|8,448 ops/s|3,387 ops/s|
 
 ### 2. 転置
 
-|型|JVM|Native (mingwX64)|
-|:--|--:|--:|
-|List\<Float>|13,994 ops/s|1,269 ops/s|
-|Array\<Float>|22,022 ops/s|27,909 ops/s|
-|FloatArray|40,930 ops/s|46,996 ops/s|
+|型|JVM|JS (Node.js)|Native (linuxX64)|
+|:--|--:|--:|--:|
+|List\<Float>|17,339 ops/s|3,346 ops/s|3,013 ops/s|
+|Array\<Float>|25,401 ops/s|5,387 ops/s|26,752 ops/s|
+|FloatArray|59,047 ops/s|35,859 ops/s|48,025 ops/s|
 
 ### 3. 配列コピー
 
-|型|JVM|Native (mingwX64)|
-|:--|--:|--:|
-|List\<Float>|22,601 ops/s|639 ops/s|
-|Array\<Float>|22,675 ops/s|2,920 ops/s|
-|FloatArray|20,123 ops/s|9,760 ops/s|
+|型|JVM|JS (Node.js)|Native (linuxX64)|
+|:--|--:|--:|--:|
+|List\<Float>|43,591 ops/s|2,416 ops/s|1,126 ops/s|
+|Array\<Float>|44,968 ops/s|2,417 ops/s|2,122 ops/s|
+|FloatArray|43,305 ops/s|16,028 ops/s|4,717 ops/s|
 
 ### 4. 動的な追加
 
-|型|JVM|Native (mingwX64)|
-|:--|--:|--:|
-|List\<Float>（ArrayList#add）|121,390 ops/s|13,557 ops/s|
-|Array\<Float>（毎回+でコピー）|1,021 ops/s|392 ops/s|
-|FloatArray（毎回+でコピー）|1,019 ops/s|929 ops/s|
+|型|JVM|JS (Node.js)|Native (linuxX64)|
+|:--|--:|--:|--:|
+|List\<Float>（ArrayList#add）|158,245 ops/s|42,737 ops/s|25,530 ops/s|
+|Array\<Float>（毎回+でコピー）|2,074 ops/s|840 ops/s|147 ops/s|
+|FloatArray（毎回+でコピー）|2,163 ops/s|167 ops/s|332 ops/s|
 
 ### 5. 行列積
 
-|型|JVM|Native (mingwX64)|
-|:--|--:|--:|
-|List\<Float>|81 ops/s|24 ops/s|
-|Array\<Float>|107 ops/s|41 ops/s|
-|FloatArray|1,736 ops/s|562 ops/s|
+|型|JVM|JS (Node.js)|Native (linuxX64)|
+|:--|--:|--:|--:|
+|List\<Float>|90 ops/s|52 ops/s|20 ops/s|
+|Array\<Float>|104 ops/s|685 ops/s|36 ops/s|
+|FloatArray|1,676 ops/s|429 ops/s|635 ops/s|
 
 ※ いずれも参考値。JVM実装・フラグ・実行環境によって変動するため、傾向として見ること。
