@@ -15,7 +15,7 @@ class CopyBenchmark {
     private val floatArray = randomFloatArrayPrimitive(FLAT_SIZE)
 
     @Benchmark
-    fun list(): List<Float> = ArrayList(list)
+    fun list(): List<Float> = list.toList()
 
     @Benchmark
     fun array(): Array<Float> = array.copyOf()

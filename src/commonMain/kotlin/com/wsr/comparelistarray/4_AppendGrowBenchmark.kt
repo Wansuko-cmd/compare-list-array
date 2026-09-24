@@ -12,7 +12,7 @@ private const val APPEND_N = 2_000
 class AppendGrowBenchmark {
     @Benchmark
     fun list(): List<Float> {
-        val list = ArrayList<Float>(0)
+        val list = mutableListOf<Float>()
         for (i in 0 until APPEND_N) list.add(i.toFloat())
         return list
     }
