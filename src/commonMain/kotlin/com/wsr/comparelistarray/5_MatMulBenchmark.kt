@@ -14,21 +14,21 @@ private const val SEED = 42
 
 @State(Scope.Benchmark)
 class MatMulBenchmark {
-    private val listA = randomFloatList(MAT_M * MAT_K, seed = SEED)
-    private val listB = randomFloatList(MAT_K * MAT_N, seed = SEED + 1)
-    private val arrayA = randomFloatArray(MAT_M * MAT_K, seed = SEED)
-    private val arrayB = randomFloatArray(MAT_K * MAT_N, seed = SEED + 1)
     private val floatArrayA = randomFloatArrayPrimitive(MAT_M * MAT_K, seed = SEED)
     private val floatArrayB = randomFloatArrayPrimitive(MAT_K * MAT_N, seed = SEED + 1)
+    private val arrayA = randomFloatArray(MAT_M * MAT_K, seed = SEED)
+    private val arrayB = randomFloatArray(MAT_K * MAT_N, seed = SEED + 1)
+    private val listA = randomFloatList(MAT_M * MAT_K, seed = SEED)
+    private val listB = randomFloatList(MAT_K * MAT_N, seed = SEED + 1)
 
     @Benchmark
-    fun list(): List<Float> {
-        val result = MutableList(MAT_M * MAT_N) { 0f }
+    fun floatArray(): FloatArray {
+        val result = FloatArray(MAT_M * MAT_N)
         for (i in 0 until MAT_M) {
             for (k in 0 until MAT_K) {
-                val aik = listA[i * MAT_K + k]
+                val aik = floatArrayA[i * MAT_K + k]
                 for (j in 0 until MAT_N) {
-                    result[i * MAT_N + j] = result[i * MAT_N + j] + aik * listB[k * MAT_N + j]
+                    result[i * MAT_N + j] += aik * floatArrayB[k * MAT_N + j]
                 }
             }
         }
@@ -50,13 +50,13 @@ class MatMulBenchmark {
     }
 
     @Benchmark
-    fun floatArray(): FloatArray {
-        val result = FloatArray(MAT_M * MAT_N)
+    fun list(): List<Float> {
+        val result = MutableList(MAT_M * MAT_N) { 0f }
         for (i in 0 until MAT_M) {
             for (k in 0 until MAT_K) {
-                val aik = floatArrayA[i * MAT_K + k]
+                val aik = listA[i * MAT_K + k]
                 for (j in 0 until MAT_N) {
-                    result[i * MAT_N + j] += aik * floatArrayB[k * MAT_N + j]
+                    result[i * MAT_N + j] = result[i * MAT_N + j] + aik * listB[k * MAT_N + j]
                 }
             }
         }

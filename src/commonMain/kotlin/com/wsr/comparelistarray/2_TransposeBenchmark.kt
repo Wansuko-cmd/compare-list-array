@@ -13,17 +13,17 @@ private const val MAT_N = 128
 @State(Scope.Benchmark)
 class TransposeBenchmark {
     private val size = MAT_M * MAT_N
-    private val list = randomFloatList(size)
-    private val array = randomFloatArray(size)
     private val floatArray = randomFloatArrayPrimitive(size)
+    private val array = randomFloatArray(size)
+    private val list = randomFloatList(size)
 
     @Benchmark
-    fun list(): List<Float> = List(list.size) { idx -> list[(idx % MAT_M) * MAT_N + (idx / MAT_M)] }
+    fun floatArray(): FloatArray =
+        FloatArray(floatArray.size) { idx -> floatArray[(idx % MAT_M) * MAT_N + (idx / MAT_M)] }
 
     @Benchmark
     fun array(): Array<Float> = Array(array.size) { idx -> array[(idx % MAT_M) * MAT_N + (idx / MAT_M)] }
 
     @Benchmark
-    fun floatArray(): FloatArray =
-        FloatArray(floatArray.size) { idx -> floatArray[(idx % MAT_M) * MAT_N + (idx / MAT_M)] }
+    fun list(): List<Float> = List(list.size) { idx -> list[(idx % MAT_M) * MAT_N + (idx / MAT_M)] }
 }

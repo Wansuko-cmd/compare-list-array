@@ -10,16 +10,16 @@ private const val FLAT_SIZE = 100_000
 
 @State(Scope.Benchmark)
 class CopyBenchmark {
-    private val list = randomFloatList(FLAT_SIZE)
-    private val array = randomFloatArray(FLAT_SIZE)
     private val floatArray = randomFloatArrayPrimitive(FLAT_SIZE)
+    private val array = randomFloatArray(FLAT_SIZE)
+    private val list = randomFloatList(FLAT_SIZE)
 
     @Benchmark
-    fun list(): List<Float> = list.toList()
+    fun floatArray(): FloatArray = floatArray.copyOf()
 
     @Benchmark
     fun array(): Array<Float> = array.copyOf()
 
     @Benchmark
-    fun floatArray(): FloatArray = floatArray.copyOf()
+    fun list(): List<Float> = list.toList()
 }

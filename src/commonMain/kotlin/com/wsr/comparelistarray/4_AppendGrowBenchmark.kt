@@ -11,10 +11,10 @@ private const val APPEND_N = 2_000
 @State(Scope.Benchmark)
 class AppendGrowBenchmark {
     @Benchmark
-    fun list(): List<Float> {
-        val list = mutableListOf<Float>()
-        for (i in 0 until APPEND_N) list.add(i.toFloat())
-        return list
+    fun floatArray(): FloatArray {
+        var array = FloatArray(0)
+        for (i in 0 until APPEND_N) array += i.toFloat()
+        return array
     }
 
     @Benchmark
@@ -25,9 +25,9 @@ class AppendGrowBenchmark {
     }
 
     @Benchmark
-    fun floatArray(): FloatArray {
-        var array = FloatArray(0)
-        for (i in 0 until APPEND_N) array += i.toFloat()
-        return array
+    fun list(): List<Float> {
+        val list = mutableListOf<Float>()
+        for (i in 0 until APPEND_N) list.add(i.toFloat())
+        return list
     }
 }
