@@ -24,7 +24,7 @@
 |4. 動的な追加|○|×|△|
 |5. 行列積|×|△|○|
 
-※ 配列コピーはJVMではList/Array/FloatArrayがほぼ同水準（僅差でArrayが優勢）だが、JS・Nativeでは差が大きく開きFloatArrayが最速になる（最遅はJSではList・Arrayがほぼ同水準、NativeではListが最遅）。詳細は下表参照。
+※ 配列コピーはJVMではList/Array/FloatArrayがほぼ同水準（僅差でFloatArrayが優勢）だが、JS・Nativeでは差が大きく開きFloatArrayが最速になる（最遅はJSではList・Arrayがほぼ同水準、NativeではListが最遅）。詳細は下表参照。
 
 計測には[kotlinx-benchmark](https://github.com/Kotlin/kotlinx-benchmark)（JVM側は内部でJMHを利用）を使用。
 
@@ -38,7 +38,7 @@
 
 ## 計測結果
 
-- GitHub Actions（`ubuntu-latest`）上で実行（[実行ログ](https://github.com/Wansuko-cmd/compare-list-array/actions/runs/35565168811)）
+- GitHub Actions（`ubuntu-latest`）上で実行（[実行ログ](https://github.com/Wansuko-cmd/compare-list-array/actions/runs/36029153576)）
 - 要素ごとの掛け算・配列コピー：サイズ100,000
 - 転置：`MAT_M=128, MAT_N=128`（M行N列 → N行M列。定数を変えれば長方形でも計測可能）
 - 行列積：`MAT_M=128, MAT_K=128, MAT_N=128`（M行K列 × K行N列 → M行N列。定数を変えれば非正方行列でも計測可能）
@@ -51,40 +51,40 @@
 
 |型|JVM|JS (Node.js)|Native (linuxX64)|
 |:--|--:|--:|--:|
-|List\<Float>|2,002 ops/s|514 ops/s|265 ops/s|
-|Array\<Float>|3,440 ops/s|1,132 ops/s|544 ops/s|
-|FloatArray|36,112 ops/s|8,448 ops/s|3,387 ops/s|
+|List\<Float>|3,284 ops/s|531 ops/s|341 ops/s|
+|Array\<Float>|5,104 ops/s|1,420 ops/s|597 ops/s|
+|FloatArray|53,935 ops/s|9,887 ops/s|3,660 ops/s|
 
 ### 2. 転置
 
 |型|JVM|JS (Node.js)|Native (linuxX64)|
 |:--|--:|--:|--:|
-|List\<Float>|17,339 ops/s|3,346 ops/s|3,013 ops/s|
-|Array\<Float>|25,401 ops/s|5,387 ops/s|26,752 ops/s|
-|FloatArray|59,047 ops/s|35,859 ops/s|48,025 ops/s|
+|List\<Float>|27,299 ops/s|4,678 ops/s|5,358 ops/s|
+|Array\<Float>|38,377 ops/s|6,890 ops/s|27,252 ops/s|
+|FloatArray|72,748 ops/s|50,919 ops/s|50,252 ops/s|
 
 ### 3. 配列コピー
 
 |型|JVM|JS (Node.js)|Native (linuxX64)|
 |:--|--:|--:|--:|
-|List\<Float>|43,591 ops/s|2,416 ops/s|1,126 ops/s|
-|Array\<Float>|44,968 ops/s|2,417 ops/s|2,122 ops/s|
-|FloatArray|43,305 ops/s|16,028 ops/s|4,717 ops/s|
+|List\<Float>|64,314 ops/s|2,929 ops/s|1,324 ops/s|
+|Array\<Float>|62,684 ops/s|3,001 ops/s|2,112 ops/s|
+|FloatArray|68,858 ops/s|18,729 ops/s|4,741 ops/s|
 
 ### 4. 動的な追加
 
 |型|JVM|JS (Node.js)|Native (linuxX64)|
 |:--|--:|--:|--:|
-|List\<Float>（ArrayList#add）|158,245 ops/s|42,737 ops/s|25,530 ops/s|
-|Array\<Float>（毎回+でコピー）|2,074 ops/s|840 ops/s|147 ops/s|
-|FloatArray（毎回+でコピー）|2,163 ops/s|167 ops/s|332 ops/s|
+|List\<Float>（ArrayList#add）|181,660 ops/s|127,024 ops/s|37,745 ops/s|
+|Array\<Float>（毎回+でコピー）|3,230 ops/s|1,197 ops/s|173 ops/s|
+|FloatArray（毎回+でコピー）|3,161 ops/s|222 ops/s|1,105 ops/s|
 
 ### 5. 行列積
 
 |型|JVM|JS (Node.js)|Native (linuxX64)|
 |:--|--:|--:|--:|
-|List\<Float>|90 ops/s|52 ops/s|20 ops/s|
-|Array\<Float>|104 ops/s|685 ops/s|36 ops/s|
-|FloatArray|1,676 ops/s|429 ops/s|635 ops/s|
+|List\<Float>|131 ops/s|72 ops/s|29 ops/s|
+|Array\<Float>|192 ops/s|998 ops/s|40 ops/s|
+|FloatArray|1,999 ops/s|693 ops/s|823 ops/s|
 
 ※ いずれも参考値。JVM実装・フラグ・実行環境によって変動するため、傾向として見ること。
